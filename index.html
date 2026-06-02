@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ein Neues Leben — German Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE8DF;
+    --charcoal: #1C1C1E;
+    --charcoal-soft: #3A3A3C;
+    --green: #2D6A4F;
+    --green-light: #E8F2ED;
+    --green-muted: #74A68A;
+    --gold: #C9A84C;
+    --gold-light: #F7F0DC;
+    --white: #FFFFFF;
+    --border: #DDD8CE;
+    --muted: #888580;
+  }
+
+  html { background: var(--cream); }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .site-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--green);
+    letter-spacing: 0.01em;
+  }
+  .cefr-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--green);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .progress-bar-outer {
+    height: 3px;
+    background: var(--cream-dark);
+    position: fixed;
+    top: 57px;
+    left: 0;
+    right: 0;
+    z-index: 99;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: var(--green);
+    transition: width 0.6s ease;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Chapter Header ── */
+  .chapter-header {
+    padding: 56px 0 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .chapter-meta {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .chapter-title-de {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .chapter-title-en {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── Story sections ── */
+  .story-section {
+    margin-bottom: 0;
+  }
+
+  .german-text {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.18rem;
+    line-height: 1.85;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+  .german-text p { margin-bottom: 1.1em; }
+  .german-text p:last-child { margin-bottom: 0; }
+
+  .translation-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 7px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 20px;
+  }
+  .translation-toggle:hover { border-color: var(--green-muted); color: var(--green); }
+  .translation-toggle.active { border-color: var(--green); color: var(--green); background: var(--green-light); }
+
+  .english-text {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--charcoal-soft);
+    border-left: 2px solid var(--green-muted);
+    padding-left: 20px;
+    margin-bottom: 28px;
+    display: none;
+  }
+  .english-text.visible { display: block; }
+  .english-text p { margin-bottom: 0.9em; }
+  .english-text p:last-child { margin-bottom: 0; }
+
+  /* ── Tip Panel ── */
+  .tip-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 36px 0;
+    overflow: hidden;
+    display: none;
+  }
+  .tip-panel.visible { display: block; }
+
+  .tip-panel-header {
+    background: var(--green);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tip-panel-header .tip-icon {
+    width: 22px;
+    height: 22px;
+    color: rgba(255,255,255,0.8);
+  }
+  .tip-panel-header h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .tip-panel-body { padding: 24px; }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .vocab-item {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .vocab-de {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+  .vocab-article {
+    color: var(--green);
+    font-weight: 400;
+  }
+  .vocab-en {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .grammar-note {
+    background: var(--gold-light);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 18px;
+    margin-top: 4px;
+  }
+  .grammar-note-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .grammar-note-text {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--charcoal-soft);
+  }
+  .grammar-note-text strong { color: var(--charcoal); font-weight: 500; }
+  .grammar-note-text em { color: var(--green); font-style: normal; font-weight: 500; }
+
+  .culture-note {
+    background: var(--green-light);
+    border-left: 3px solid var(--green-muted);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 18px;
+    margin-top: 12px;
+  }
+  .culture-note-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .culture-note-text {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--charcoal-soft);
+  }
+
+  /* ── Section divider ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 36px 0;
+    color: var(--border);
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .divider-dot { font-size: 0.5rem; color: var(--green-muted); }
+
+  /* ── Continue button ── */
+  .continue-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin: 28px 0;
+  }
+  .continue-btn:hover { background: #245940; transform: translateY(-1px); }
+  .continue-btn:active { transform: translateY(0); }
+  .continue-btn svg { transition: transform 0.2s; }
+  .continue-btn:hover svg { transform: translateX(3px); }
+  .continue-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+
+  /* ── Chapter navigation ── */
+  .chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+  }
+  .nav-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--green);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-btn:hover { border-color: var(--green); background: var(--green-light); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .chapter-position { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── Table of contents ── */
+  .toc-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28,28,30,0.5);
+    z-index: 200;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 80px;
+  }
+  .toc-overlay.visible { display: flex; }
+  .toc-panel {
+    background: var(--white);
+    border-radius: 12px;
+    width: 480px;
+    max-width: calc(100vw - 32px);
+    max-height: 70vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .toc-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: var(--white);
+  }
+  .toc-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+  }
+  .toc-close {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 4px;
+  }
+  .toc-list { padding: 12px 0; }
+  .toc-item {
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: background 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+  .toc-item:hover { background: var(--cream); }
+  .toc-item.current { background: var(--green-light); }
+  .toc-item.locked { opacity: 0.45; cursor: default; }
+  .toc-num {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    min-width: 24px;
+  }
+  .toc-text { flex: 1; }
+  .toc-title-de { font-family: 'Source Serif 4', serif; font-size: 0.95rem; }
+  .toc-title-en { font-size: 0.78rem; color: var(--muted); }
+  .toc-cefr { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--green-muted); background: var(--green-light); padding: 2px 8px; border-radius: 10px; }
+  .toc-lock { color: var(--border); font-size: 0.85rem; }
+
+  .toc-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--charcoal-soft);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .toc-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .chapter-title-de { font-size: 1.8rem; }
+    .german-text { font-size: 1.05rem; }
+    .vocab-grid { grid-template-columns: 1fr 1fr; }
+    .site-header { padding: 14px 20px; }
+    .container { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="site-title">Ein Neues Leben</span>
+  <div style="display:flex;gap:12px;align-items:center">
+    <button class="toc-btn" onclick="openTOC()">Chapters</button>
+    <span class="cefr-badge" id="cefr-label">A1</span>
+  </div>
+</header>
+
+<div class="progress-bar-outer">
+  <div class="progress-bar-inner" id="progress-bar" style="width:0%"></div>
+</div>
+
+<!-- Table of contents overlay -->
+<div class="toc-overlay" id="toc-overlay" onclick="if(event.target===this)closeTOC()">
+  <div class="toc-panel">
+    <div class="toc-header">
+      <h2>All Chapters</h2>
+      <button class="toc-close" onclick="closeTOC()">×</button>
+    </div>
+    <div class="toc-list" id="toc-list"></div>
+  </div>
+</div>
+
+<!-- Main reading area -->
+<div class="container">
+  <div id="chapter-content"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
